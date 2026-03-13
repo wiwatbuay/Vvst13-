@@ -1,0 +1,84 @@
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI วิเคราะห์หวย</title>
+
+<style>
+
+body{
+background:#0f172a;
+color:white;
+font-family:Arial;
+text-align:center;
+padding-top:60px;
+}
+
+h1{
+font-size:40px;
+}
+
+button{
+font-size:22px;
+padding:12px 30px;
+margin-top:20px;
+cursor:pointer;
+}
+
+.number{
+font-size:45px;
+margin:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>AI วิเคราะห์หวย</h1>
+
+<button onclick="analyze()">วิเคราะห์เลข</button>
+
+<div id="result"></div>
+
+<script>
+
+function analyze(){
+
+let numbers=[]
+
+for(let i=0;i<1000;i++){
+numbers.push(("000"+i).slice(-3))
+}
+
+function score(n){
+
+let s=0
+
+if(n.includes("8")) s+=3
+if(n.includes("9")) s+=2
+if(n.includes("1")) s+=1
+
+return s
+}
+
+numbers.sort((a,b)=>score(b)-score(a))
+
+let top=numbers.slice(0,5)
+
+let html=""
+
+top.forEach(n=>{
+html+=`<div class="number">${n}</div>`
+})
+
+document.getElementById("result").innerHTML=html
+
+}
+
+</script>
+
+</body>
+</html>
